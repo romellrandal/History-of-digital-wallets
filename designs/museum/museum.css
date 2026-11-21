@@ -56,6 +56,7 @@ body::after { /* soft vignette like gallery lighting */
 .btn-solid { background: var(--ink); color: #fff; }
 .btn-solid:hover { background: #2a2a2a; }
 .btn-link { font-weight: 500; }
+.btn .short { display: none; }
 .btn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
 .icon-btn {
   width: 40px; height: 40px; display: inline-grid; place-items: center; border: 1.5px solid var(--ink); background: var(--paper);
@@ -182,7 +183,10 @@ kbd { font-family: var(--font); font-size: 11px; border: 1px solid rgba(255,255,
   .btn { height: 36px; padding: 0 10px; font-size: 13px; }
   .btn-link { display: none; }
   .btn span { display: none; }
-  #tourBtn span { display: inline; }
+  .actions { flex-wrap: nowrap; flex: none; }
+  #tourBtn .short { display: inline; }
+  .brand { flex: 1 1 auto; }
+  .brand-text strong { overflow: hidden; text-overflow: ellipsis; }
   .minimap { top: calc(58px + var(--safe-t)); left: calc(8px + var(--safe-l)); right: calc(8px + var(--safe-r)); width: auto; padding: 6px 8px 4px; }
   .minimap .mm-cap { font-size: 10px; margin-bottom: 3px; }
   .note { left: calc(8px + var(--safe-l)); right: calc(8px + var(--safe-r)); width: auto; top: calc(124px + var(--safe-t)); bottom: auto; padding: 8px 12px 10px; border-top-width: 4px; }
