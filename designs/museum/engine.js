@@ -375,11 +375,12 @@ void main(){ vec4 t = texture2D(u_t, v_uv); vec3 c = v_c.rgb * t.rgb; float a = 
     gl.uniform1i(loc.u_t, 0);
     gl.uniform3f(loc.u_fogc, 0.035, 0.033, 0.032);
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
-    bufs.op = upload(meshes.op); bufs.floor = upload(meshes.floor); bufs.dec = upload(meshes.dec); bufs.beam = upload(meshes.beam);
+    bufs.op = upload(meshes.op); bufs.floor = upload(meshes.floor); bufs.dec = upload(meshes.dec); bufs.beam = upload(meshes.beam); for (const k in bufs) bufs[k].tag = k;
     dynBufs = dynamics.map((d) => ({ d, op: upload(d.op), dec: upload(d.dec) }));
   }
   function draw(buf, model) {
     if (!buf.n) return;
+    if (window.SKIP && window.SKIP.includes(buf.tag)) return;
     gl.uniformMatrix4fv(loc.u_m, false, model || IDM);
     gl.bindBuffer(gl.ARRAY_BUFFER, buf.b);
     gl.vertexAttribPointer(loc.a_p, 3, gl.FLOAT, false, 36, 0);
