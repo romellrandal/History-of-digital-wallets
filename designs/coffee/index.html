@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buy a Coffee</title>
+<meta name="description" content="Buy the same cup of coffee eight times, from 1976 to 2025, and pay with your own hands each time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Schibsted+Grotesk:wght@400;500;700;900&family=Courier+Prime:wght@400;700&family=VT323&family=Bungee&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="coffee.css">
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the counter</a>
+<header class="top">
+  <a class="back" href="../index.html">&larr; All designs</a>
+  <div class="brand">
+    <svg class="brand-cup" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14h20v10a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" fill="currentColor"/><path d="M28 17h3a4 4 0 0 1 0 8h-3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 4c-2 3 2 4 0 7M20 4c-2 3 2 4 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <div>
+      <h1>Buy a Coffee</h1>
+      <p class="tag">Same coffee. Fifty years. Eight ways to pay.</p>
+    </div>
+  </div>
+  <div class="tools">
+    <button id="snd" class="pill" aria-pressed="false" title="Sound effects">Sound: off</button>
+    <button id="reset" class="pill ghost">Start over</button>
+  </div>
+</header>
+
+<nav class="strip" id="strip" aria-label="Choose a year"></nav>
+
+<main id="stage" tabindex="-1"></main>
+
+<div id="receipt" class="overlay" hidden>
+  <div class="rc-wrap" role="dialog" aria-modal="true" aria-labelledby="rc-title">
+    <div class="rc-paper" id="rc-paper"></div>
+  </div>
+</div>
+
+<footer class="foot">
+  <p>Every price, name, card number, phone number and app on this page is a made-up example. Real events come from the shared record list; each receipt links to its sources.</p>
+</footer>
+
+<script src="../../data.js"></script>
+<script src="coffee.js"></script>
+</body>
+</html>

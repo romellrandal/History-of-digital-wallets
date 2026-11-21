@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Museum of Money</title>
+<meta name="description" content="Walk through a virtual museum of fifty years of digital wallets, 1976 to 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="museum.css">
+</head>
+<body>
+<canvas id="scene" tabindex="0" aria-label="The Museum of Money in 3D. Walk with the arrow keys or W A S D. Drag to look around. Tap an exhibit to read its label."></canvas>
+<div class="fade" id="fade" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 25V9l9 9 9-9v16" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span>
+    <div class="brand-text">
+      <strong>The Museum of Money</strong>
+      <span id="where">Entrance hall</span>
+    </div>
+  </div>
+  <nav class="actions" aria-label="Museum controls">
+    <button id="tourBtn" class="btn btn-solid" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>Guided tour</span></button>
+    <button id="mapBtn" class="btn" type="button" aria-expanded="false" aria-controls="mapPanel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5l4-1.5 5 1.5 4-1.5v10.5l-4 1.5-5-1.5-4 1.5z M5.5 2v10.5 M10.5 3.5V14" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Map</span></button>
+    <a class="btn btn-link" href="../index.html">All designs</a>
+  </nav>
+</header>
+
+<nav class="minimap" id="minimap" aria-label="Floor plan. Choose a room to glide there."></nav>
+
+<aside class="note" id="note" aria-live="polite">
+  <span class="kicker" id="noteKicker">Curator’s note</span>
+  <p id="noteText"></p>
+</aside>
+
+<section class="placard" id="placard" role="dialog" aria-modal="false" aria-labelledby="plTitle" hidden>
+  <div class="pl-head">
+    <span class="pl-kicker" id="plKicker"></span>
+    <button class="icon-btn" id="plClose" type="button" aria-label="Close label"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  </div>
+  <h2 id="plTitle"></h2>
+  <p class="pl-year" id="plYear"></p>
+  <div class="pl-body" id="plBody"></div>
+  <p class="pl-src" id="plSrc"></p>
+  <div class="pl-nav">
+    <button class="btn" id="plPrev" type="button"><span aria-hidden="true">←</span> Previous</button>
+    <span class="pl-count" id="plCount"></span>
+    <button class="btn" id="plNext" type="button">Next <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+
+<div class="tourbar" id="tourbar" hidden>
+  <span class="tb-label"><span class="dot" aria-hidden="true"></span><span id="tbText">Guided tour</span></span>
+  <button class="icon-btn" id="tbPrev" type="button" aria-label="Previous stop"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 3L5 8l7 5z M4 3v10" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg></button>
+  <button class="icon-btn" id="tbPlay" type="button" aria-label="Pause tour"><svg viewBox="0 0 16 16" aria-hidden="true" id="tbPlayIcon"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/></svg></button>
+  <button class="icon-btn" id="tbNext" type="button" aria-label="Next stop"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l7 5-7 5z M12 3v10" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg></button>
+  <button class="icon-btn" id="tbStop" type="button" aria-label="End tour"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8"/></svg></button>
+</div>
+
+<div class="pad" id="pad" aria-label="Walk controls">
+  <button type="button" class="pad-btn" data-move="left" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L5 9l4 4M5 9h9a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <button type="button" class="pad-btn" data-move="fwd" aria-label="Walk forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l7 9h-4v7H9v-7H5z" fill="currentColor"/></svg></button>
+  <button type="button" class="pad-btn" data-move="right" aria-label="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l4 4-4 4M19 9h-9a5 5 0 0 0 0 10h2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <button type="button" class="pad-btn" data-move="back" aria-label="Walk back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l7-9h-4V4H9v7H5z" fill="currentColor"/></svg></button>
+</div>
+
+<p class="hint" id="hint">Drag to look · Walk with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows · Tap an exhibit or the floor</p>
+
+<div class="mappanel" id="mapPanel" role="dialog" aria-modal="true" aria-labelledby="mapTitle" hidden>
+  <div class="mp-inner">
+    <div class="mp-head">
+      <h2 id="mapTitle">Floor plan</h2>
+      <button class="icon-btn" id="mapClose" type="button" aria-label="Close map"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    </div>
+    <p class="mp-sub">Six galleries in a row, joined by doorways. Choose a room or an exhibit to glide there.</p>
+    <div class="mp-plan" id="mpPlan"></div>
+    <div class="mp-list" id="mpList"></div>
+  </div>
+</div>
+
+<div class="nogl" id="nogl" hidden>
+  <p><strong>This browser cannot draw the 3D museum.</strong> Open the Map to read every exhibit label.</p>
+</div>
+
+<script src="../../data.js"></script>
+<script src="content.js"></script>
+<script src="art.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>

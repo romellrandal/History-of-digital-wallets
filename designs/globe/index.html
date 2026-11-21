@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where Wallets Were Born</title>
+<meta name="description" content="A guided voyage around a 3D globe: every country took a different road to the digital wallet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="globe.css">
+</head>
+<body>
+<canvas id="globe" tabindex="0" role="img" aria-label="A globe. Drag to turn it, pinch or scroll to zoom. Numbered pins mark the places in the voyage. Arrow keys turn the globe when it has focus."></canvas>
+
+<header class="cartouche">
+  <a class="hub" href="../index.html">&larr; All designs</a>
+  <h1><span class="h1-small">An atlas of</span> Where Wallets Were Born</h1>
+  <p class="sub">Twelve places &middot; five roads &middot; 1976&ndash;2026</p>
+</header>
+
+<div class="compass" aria-hidden="true">
+  <svg viewBox="-60 -60 120 120" width="120" height="120">
+    <circle r="54" class="c-ring"/>
+    <circle r="47" class="c-ring2"/>
+    <g class="c-ticks"></g>
+    <g class="c-star">
+      <polygon points="0,-50 6,-6 0,0" class="c-dark"/><polygon points="0,-50 -6,-6 0,0" class="c-light"/>
+      <polygon points="50,0 6,6 0,0" class="c-dark"/><polygon points="50,0 6,-6 0,0" class="c-light"/>
+      <polygon points="0,50 -6,6 0,0" class="c-dark"/><polygon points="0,50 6,6 0,0" class="c-light"/>
+      <polygon points="-50,0 -6,-6 0,0" class="c-dark"/><polygon points="-50,0 -6,6 0,0" class="c-light"/>
+      <g transform="rotate(45)" opacity=".8">
+        <polygon points="0,-32 4,-4 0,0" class="c-dark"/><polygon points="0,-32 -4,-4 0,0" class="c-light"/>
+        <polygon points="32,0 4,4 0,0" class="c-dark"/><polygon points="32,0 4,-4 0,0" class="c-light"/>
+        <polygon points="0,32 -4,4 0,0" class="c-dark"/><polygon points="0,32 4,4 0,0" class="c-light"/>
+        <polygon points="-32,0 -4,-4 0,0" class="c-dark"/><polygon points="-32,0 -4,4 0,0" class="c-light"/>
+      </g>
+      <circle r="3.2" class="c-hub"/>
+    </g>
+    <text y="-41" class="c-n">N</text>
+  </svg>
+  <p class="coords" id="coords">0&deg;N 0&deg;E</p>
+</div>
+
+<aside id="card" class="card" aria-live="polite" aria-label="Story card"></aside>
+
+<nav id="rail" class="rail" aria-label="Chapters"></nav>
+
+<div class="tools">
+  <button id="sound" class="tool" type="button" aria-pressed="false">Sound: off</button>
+</div>
+<p class="hint" id="hint">Drag to turn the globe &middot; pinch or scroll to zoom &middot; tap a numbered place</p>
+
+<script src="../../data.js"></script>
+<script src="places.js"></script>
+<script src="land.js"></script>
+<script src="globe.js"></script>
+</body>
+</html>
