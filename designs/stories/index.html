@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wallet Stories</title>
+<meta name="description" content="Fifty years of digital wallets in six tap-through stories.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stories.css">
+</head>
+<body data-ch="0">
+<div class="stage">
+  <div class="stage-bg" aria-hidden="true"><span id="stageNum">01</span></div>
+
+  <header class="brand">
+    <a class="home" href="../index.html"><span aria-hidden="true">←</span> All designs</a>
+    <p class="logo">Wallet<br>Stories</p>
+    <p class="tag">Fifty years of digital wallets, 1976–2030, in six short stories.</p>
+  </header>
+
+  <nav class="rail" id="rail" aria-label="Chapters"></nav>
+
+  <main class="player" id="player" data-tone="pos">
+    <div class="phead">
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <div class="hrow">
+        <span class="hnum" id="headNum" aria-hidden="true">1</span>
+        <p class="ht"><b id="headTitle">Money becomes data</b><small id="headYears">1976–1993</small></p>
+        <button type="button" class="ib" data-act="pause" aria-label="Pause" aria-pressed="false">
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+        </button>
+        <button type="button" class="ib" data-act="mute" aria-label="Sound off. Turn sound on" aria-pressed="false">
+          <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="deck" id="deck"></div>
+    <p class="held-hint" aria-hidden="true">Paused · let go to play</p>
+    <p class="first-hint" aria-hidden="true"><span>Tap right: next</span><span>Hold: pause</span><span>Swipe: chapter</span></p>
+  </main>
+
+  <aside class="side" aria-label="Story controls">
+    <div class="now">
+      <span class="snum" id="sideNum" aria-hidden="true">1</span>
+      <p class="skind" id="sideKind">Headline</p>
+      <h1 class="stitle" id="sideTitle">Money becomes data</h1>
+      <p class="syears" id="sideYears">1976–1993</p>
+      <p class="scount" id="sideCount">Card 1 / 8</p>
+    </div>
+    <div class="ctl" role="group" aria-label="Playback">
+      <button type="button" data-act="prev" aria-label="Previous card"><span aria-hidden="true">←</span></button>
+      <button type="button" data-act="pause" class="wide" aria-label="Pause" aria-pressed="false"><span class="lbl">Pause</span></button>
+      <button type="button" data-act="next" aria-label="Next card"><span aria-hidden="true">→</span></button>
+    </div>
+    <div class="ctl ctl2" role="group" aria-label="Chapters and sound">
+      <button type="button" data-act="prevch"><span aria-hidden="true">↑</span> Chapter</button>
+      <button type="button" data-act="nextch">Chapter <span aria-hidden="true">↓</span></button>
+      <button type="button" data-act="mute" aria-label="Sound off. Turn sound on" aria-pressed="false"><span class="lbl">Sound off</span></button>
+    </div>
+    <dl class="keys">
+      <div><dt>Tap right · <kbd>→</kbd></dt><dd>Next card</dd></div>
+      <div><dt>Tap left · <kbd>←</kbd></dt><dd>Back</dd></div>
+      <div><dt>Hold · <kbd>Space</kbd></dt><dd>Pause</dd></div>
+      <div><dt>Swipe · <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Change chapter</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>Sound on or off</dd></div>
+    </dl>
+  </aside>
+</div>
+<p id="live" class="sr" aria-live="polite"></p>
+
+<script src="../../data.js"></script>
+<script src="chapters.js"></script>
+<script src="stories.js"></script>
+</body>
+</html>
