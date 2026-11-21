@@ -475,7 +475,7 @@
     const ch = CHAPTERS[current];
     let a = 0.0;
     const isChapterPlace = CHAPTERS.some((c) => c.place === key) || key === 'nigeria' || key === 'philippines' || key === 'uk';
-    if (CHAPTERS.some((c) => c.place === key)) a = 0.3;
+    if (CHAPTERS.some((c) => c.place === key)) a = 0.26;
     if (compareAmt > 0 && isChapterPlace) {
       const f = roadFocus && ROAD_OF[key] !== roadFocus ? 0.18 : 0.88;
       a = a + (f - a) * compareAmt;
@@ -752,6 +752,7 @@
       const th = (i / RING_NODES.length) * Math.PI * 2 + t;
       const q = pt(th);
       if ((q[2] >= 0) !== front) return;
+      if (!front && isPhone()) return;
       const s = front ? 1 : 0.7;
       ctx.globalAlpha = ringAmt * (front ? 1 : 0.55);
       ctx.fillStyle = '#f1e7cf'; ctx.strokeStyle = col; ctx.lineWidth = 3;
@@ -952,6 +953,7 @@
     if (ch.place) lastPlace = ch.place;
     current = i;
     seen.add(i);
+    if (i > 0) hideHint();
     if (ch.kind !== 'compare') roadFocus = null;
     renderCard(i);
     updateRail();
@@ -1234,23 +1236,9 @@
   if (CHAPTERS[start].place) lastPlace = CHAPTERS[start].place;
   if (CHAPTERS[start].place) arrival = { t: performance.now(), place: CHAPTERS[start].place };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { /* canvas text picks fonts up next frame */ });
+  setTimeout(hideHint, 9000);
   requestAnimationFrame(frame);
 
   // Expose a tiny hook for automated checks.
-  window.__debugCoverage = (lon, lat, zoom) => {
-    const saveB = B, sR = R, scx = cx, scy = cy;
-    B = basis(lon, lat); R = 100; cx = 120; cy = 120;
-    const c = document.createElement('canvas'); c.width = c.height = 240; const g = c.getContext('2d');
-    const res = [];
-    const test = (name, rings) => rings.forEach((r, i) => {
-      g.clearRect(0, 0, 240, 240); const pth = new Path2D(); if (!traceRing(pth, r)) return;
-      g.fillStyle = '#000'; g.fill(pth);
-      const d = g.getImageData(0, 0, 240, 240).data; let n = 0; for (let k = 3; k < d.length; k += 4) if (d[k] > 128) n++;
-      res.push([name + i, +(n / (Math.PI * 10000)).toFixed(3)]);
-    });
-    test('land', LAND); Object.keys(COUNTRY).forEach((k) => test(k, COUNTRY[k].rings));
-    B = saveB; R = sR; cx = scx; cy = scy;
-    return res.filter((x) => x[1] > 0.3);
-  };
   window.__globe = { setChapter, get current() { return current; }, view, chapters: CHAPTERS.length, recByTitle };
 })();

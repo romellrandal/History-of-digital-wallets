@@ -266,3 +266,7 @@ a { color: inherit; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cartouche::before {
+  content: ''; position: absolute; z-index: -1; inset: -40px -60px -30px -40px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(5,25,29,.72), rgba(5,25,29,0));
+}

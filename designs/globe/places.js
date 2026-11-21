@@ -12,7 +12,7 @@ window.GLOBE_PLACES = {
   brazil:     { name: 'Brazil',           lat: -10.5, lon: -52.5 },
   bahamas:    { name: 'The Bahamas',      lat: 24.5,  lon: -77.0 },
   elsalvador: { name: 'El Salvador',      lat: 13.8,  lon: -88.9 },
-  eu:         { name: 'European Union',   lat: 50.0,  lon: 12.0, pin: { lat: 51.0, lon: 15.5 } },
+  eu:         { name: 'European Union',   lat: 50.0,  lon: 12.0, pin: { lat: 50.5, lon: 19.0 } },
   // Shown only in the "compare roads" view.
   uk:          { name: 'United Kingdom',  lat: 54.0,  lon: -2.5 },
   philippines: { name: 'Philippines',     lat: 12.5,  lon: 122.5 },
