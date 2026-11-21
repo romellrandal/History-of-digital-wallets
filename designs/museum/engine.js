@@ -329,7 +329,7 @@
   // ---------- WebGL ----------
   const canvas = $('scene');
   let gl = null;
-  try { gl = canvas.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: false }) || canvas.getContext('experimental-webgl'); } catch (err) { gl = null; }
+  try { gl = canvas.getContext('webgl', { antialias: !(Math.min(innerWidth, innerHeight) < 600 && (window.devicePixelRatio || 1) >= 2), alpha: false, preserveDrawingBuffer: false }) || canvas.getContext('experimental-webgl'); } catch (err) { gl = null; }
 
   const VS = `attribute vec3 a_p; attribute vec4 a_c; attribute vec2 a_uv;
 uniform mat4 u_vp; uniform mat4 u_m; uniform vec3 u_eye;
@@ -375,12 +375,11 @@ void main(){ vec4 t = texture2D(u_t, v_uv); vec3 c = v_c.rgb * t.rgb; float a = 
     gl.uniform1i(loc.u_t, 0);
     gl.uniform3f(loc.u_fogc, 0.035, 0.033, 0.032);
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
-    bufs.op = upload(meshes.op); bufs.floor = upload(meshes.floor); bufs.dec = upload(meshes.dec); bufs.beam = upload(meshes.beam); for (const k in bufs) bufs[k].tag = k;
+    bufs.op = upload(meshes.op); bufs.floor = upload(meshes.floor); bufs.dec = upload(meshes.dec); bufs.beam = upload(meshes.beam);
     dynBufs = dynamics.map((d) => ({ d, op: upload(d.op), dec: upload(d.dec) }));
   }
   function draw(buf, model) {
     if (!buf.n) return;
-    if (window.SKIP && window.SKIP.includes(buf.tag)) return;
     gl.uniformMatrix4fv(loc.u_m, false, model || IDM);
     gl.bindBuffer(gl.ARRAY_BUFFER, buf.b);
     gl.vertexAttribPointer(loc.a_p, 3, gl.FLOAT, false, 36, 0);
