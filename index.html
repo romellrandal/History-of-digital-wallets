@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wallet Histomap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A 3D spiral of 50 years of digital wallets, 1976 to 2026, with dated forecasts and their outcomes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand">
+      <h1><em>Wallet</em> Histomap</h1>
+      <span class="span-years">1976 &ndash; 2026</span>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <label class="search">
+      <span class="sr">Search records</span>
+      <input id="q" type="search" placeholder="Search wallets, companies, ideas" autocomplete="off">
+    </label>
+  </header>
+
+  <main class="stage" id="stage">
+    <canvas id="geo" aria-hidden="true"></canvas>
+    <canvas id="ink" role="img" aria-label="3D spiral timeline of digital wallet history. One loop is one year. Use the record list for the same content as text."></canvas>
+    <div class="readout" aria-hidden="true">
+      <div class="readout-year" id="readYear">2001</div>
+      <div class="readout-sub" id="readSub">All threads</div>
+    </div>
+    <div class="controls">
+      <button type="button" id="btnOverview">Overview</button>
+      <button type="button" id="btnIn" aria-label="Zoom in">+</button>
+      <button type="button" id="btnOut" aria-label="Zoom out">&minus;</button>
+    </div>
+    <p class="hint" id="hint">Drag to turn &middot; scroll or pinch to zoom &middot; tap a tile</p>
+  </main>
+
+  <section class="rail" aria-label="Timeline and threads">
+    <div class="threads" id="threads"></div>
+    <div class="axis-wrap">
+      <canvas id="axis" aria-label="Timeline from 1976 to 2031. Drag to move the focus year." role="slider" tabindex="0" aria-valuemin="1976" aria-valuemax="2031" aria-valuenow="2001"></canvas>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="Records and forecasts">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-records" aria-selected="true" data-tab="records">Records</button>
+      <button type="button" role="tab" id="tab-forecasts" aria-selected="false" data-tab="forecasts">Forecasts</button>
+      <button type="button" role="tab" id="tab-detail" aria-selected="false" data-tab="detail">Detail</button>
+    </div>
+    <div class="pane" id="pane-records" role="tabpanel" aria-labelledby="tab-records"></div>
+    <div class="pane" id="pane-forecasts" role="tabpanel" aria-labelledby="tab-forecasts" hidden></div>
+    <div class="pane" id="pane-detail" role="tabpanel" aria-labelledby="tab-detail" hidden></div>
+  </aside>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
