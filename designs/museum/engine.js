@@ -718,7 +718,7 @@ void main(){ vec4 t = texture2D(u_t, v_uv); vec3 c = v_c.rgb * t.rgb; float a = 
       if (r.wallL) { const p = document.createElementNS(SVGNS, 'rect'); p.setAttribute('x', z0 + 0.15); p.setAttribute('y', RW / 2); p.setAttribute('width', z1 - z0 - 0.3); p.setAttribute('height', RW / 2); p.setAttribute('fill', r.wallR); p.setAttribute('pointer-events', 'none'); g.appendChild(p); }
       const tx = document.createElementNS(SVGNS, 'text');
       tx.setAttribute('x', (z0 + z1) / 2); tx.setAttribute('y', RW / 2 + (big ? 1.2 : 2.2)); tx.setAttribute('text-anchor', 'middle');
-      tx.setAttribute('font-size', big ? 3.0 : 6); tx.setAttribute('font-weight', 800); tx.setAttribute('font-family', 'Archivo, Arial, sans-serif');
+      tx.setAttribute('font-size', big ? (i === 0 ? 2.1 : 3.0) : 6); tx.setAttribute('font-weight', 800); tx.setAttribute('font-family', 'Archivo, Arial, sans-serif');
       const light = ['entrance', 'g6', 'g3'].includes(r.id);
       tx.setAttribute('fill', light ? '#111' : '#fff'); tx.setAttribute('pointer-events', 'none');
       tx.textContent = i === 0 ? (big ? 'Entrance' : 'E') : big ? `${r.n}` : String(r.n);
