@@ -1,22 +1,25 @@
-# Wallet Histomap
+# The Disappearing Wallet
 
-A 3D spiral timeline of digital wallets from 1976 to 2026.
+A scroll story about 50 years of digital wallets (1976 to 2026), made for a general audience.
 
-- One loop of the spiral is one year. The spiral gets wider over time.
-- Each colored tile is one record. The color shows its thread (for example, cards, mobile money, crypto).
-- After 2026 the spiral turns into a dashed line. Forecast arcs connect the year a forecast was made to the year it points to.
-- The panel lists every record, the forecasts with their outcomes, and the details of the selected record with source links.
+As you scroll, a cloud of dots changes shape: a leather wallet, a card, a browser padlock, a phone, a QR code, a crypto key, and a fingerprint. Each act explains one big idea. Each act also has a small "lab" you can try.
 
-## How to use it
+| Act | Years | Big idea | Lab |
+|---|---|---|---|
+| 1. Money becomes data | 1976-1993 | A payment is a message | Follow one card payment, 1976 vs today |
+| 2. The web needs a wallet | 1994-2006 | A wallet can be a trusted middleman | Pay a stranger in 1999 |
+| 3. The phone becomes the wallet | 2004-2014 | Tokens and leapfrogging | Send money with M-Pesa; X-ray a phone tap |
+| 4. Two roads | 2004-2020 | Private roads vs public rails | Who owns the road? |
+| 5. Money without banks | 1982-2025 | Not your keys, not your coins | Who holds the keys? |
+| 6. The wallet becomes you | 2024-2030 | Identity wallets and AI agents | Grade the predictions |
 
-- Drag to turn the spiral. Scroll or pinch to zoom.
-- Tap a tile or a row in the list to open the record.
-- Drag the timeline under the spiral to move to a year.
-- Tap a thread chip to show only that thread.
+The page ends with "What's still in your wallet?" and a list of all records.
 
-## How it works
+## Files
 
-There are no libraries and no build step. `app.js` has a small 3D engine. It projects 3D points by hand onto two 2D canvases: one canvas for the spiral and tiles, one for text and markers. All records are in `data.js`.
+- `index.html`, `story.css`, `story.js`: the story.
+- `data.js`: all records and forecasts, with source links. The story and the explorer share this file.
+- `explore/`: a 3D spiral that shows every record.
 
 ## Run it
 
@@ -26,15 +29,4 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8000
 ```
 
-To publish it, turn on GitHub Pages for this branch (Settings > Pages).
-
-## Edit the data
-
-Add a record to `records` in `data.js`:
-
-```js
-{ y: 2016, m: 4, th: 'rails', key: true, title: 'India launches UPI',
-  text: 'Short plain description.', src: [W('Unified_Payments_Interface')] },
-```
-
-`m` is the month (1-12), or `null` when you only know the year. `key: true` shows the label in the overview.
+There are no libraries and no build step. To publish the site, turn on GitHub Pages for this branch.

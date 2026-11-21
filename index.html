@@ -3,63 +3,275 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wallet Histomap</title>
+<title>The Disappearing Wallet</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="A 3D spiral of 50 years of digital wallets, 1976 to 2026, with dated forecasts and their outcomes.">
+<meta name="description" content="How the wallet turned into a card, a phone, a code, a key and an identity. 50 years of digital wallets, 1976 to 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="story.css">
 </head>
 <body>
-<div class="app" id="app">
-  <header class="top">
-    <div class="brand">
-      <h1><em>Wallet</em> Histomap</h1>
-      <span class="span-years">1976 &ndash; 2026</span>
-      <a class="span-years" href="experiences/index.html">All experiences &rarr;</a>
-    </div>
-    <p class="status" id="status" aria-live="polite"></p>
-    <label class="search">
-      <span class="sr">Search records</span>
-      <input id="q" type="search" placeholder="Search wallets, companies, ideas" autocomplete="off">
-    </label>
-  </header>
+<canvas id="stage" aria-hidden="true"></canvas>
 
-  <main class="stage" id="stage">
-    <canvas id="geo" aria-hidden="true"></canvas>
-    <canvas id="ink" role="img" aria-label="3D spiral timeline of digital wallet history. One loop is one year. Use the record list for the same content as text."></canvas>
-    <div class="readout" aria-hidden="true">
-      <div class="readout-year" id="readYear">2001</div>
-      <div class="readout-sub" id="readSub">All threads</div>
-    </div>
-    <div class="controls">
-      <button type="button" id="btnOverview">Overview</button>
-      <button type="button" id="btnIn" aria-label="Zoom in">+</button>
-      <button type="button" id="btnOut" aria-label="Zoom out">&minus;</button>
-    </div>
-    <p class="hint" id="hint">Drag to turn &middot; scroll or pinch to zoom &middot; tap a tile</p>
-  </main>
+<header class="hud">
+  <a class="hud-brand" href="#top">The Disappearing Wallet</a>
+  <span class="hud-act" id="hudAct">1976</span>
+  <div class="hud-bar"><i id="hudBar"></i></div>
+</header>
 
-  <section class="rail" aria-label="Timeline and threads">
-    <div class="threads" id="threads"></div>
-    <div class="axis-wrap">
-      <canvas id="axis" aria-label="Timeline from 1976 to 2031. Drag to move the focus year." role="slider" tabindex="0" aria-valuemin="1976" aria-valuemax="2031" aria-valuenow="2001"></canvas>
+<main id="top">
+
+  <!-- HERO -->
+  <section class="scene hero" data-shape="wallet" data-accent="#d39a5e" data-label="1976">
+    <div class="copy">
+      <p class="eyebrow">50 years of digital wallets &middot; 1976&ndash;2026</p>
+      <h1>The Disappearing Wallet</h1>
+      <p class="lede">In 1976, your money lived in a leather wallet. Today, much of it lives in your phone, in a code, or in a secret key. The wallet did not vanish overnight. It came apart one piece at a time.</p>
+      <p class="cue">Scroll to watch it happen <span aria-hidden="true">&darr;</span></p>
     </div>
   </section>
 
-  <aside class="panel" aria-label="Records and forecasts">
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" id="tab-records" aria-selected="true" data-tab="records">Records</button>
-      <button type="button" role="tab" id="tab-forecasts" aria-selected="false" data-tab="forecasts">Forecasts</button>
-      <button type="button" role="tab" id="tab-detail" aria-selected="false" data-tab="detail">Detail</button>
+  <!-- ACT 1 -->
+  <section class="scene act" data-shape="card" data-accent="#d39a5e" data-label="Act 1 · 1976–1993">
+    <div class="copy">
+      <p class="act-no">Act 1 &middot; 1976&ndash;1993</p>
+      <h2>Money becomes data</h2>
+      <p>In 1976, BankAmericard took a new name: Visa. The card in your wallet did not hold money. It held a number that pointed to your account at a bank.</p>
+      <p>Shops pressed your card onto paper slips. For big purchases, a clerk phoned to check you were good for it. Bit by bit, the paper turned into electronic messages. By 1992, French bank cards carried a microchip.</p>
+      <aside class="idea"><b>The big idea</b>A payment is a message. Your card is a pointer to money held somewhere else. Everything after this is a new way to send that message.</aside>
+      <div class="moments" data-act="1"></div>
     </div>
-    <div class="pane" id="pane-records" role="tabpanel" aria-labelledby="tab-records"></div>
-    <div class="pane" id="pane-forecasts" role="tabpanel" aria-labelledby="tab-forecasts" hidden></div>
-    <div class="pane" id="pane-detail" role="tabpanel" aria-labelledby="tab-detail" hidden></div>
-  </aside>
+  </section>
+
+  <section class="lab" data-shape="card" data-accent="#d39a5e" data-label="Act 1 · 1976–1993" aria-labelledby="lab1h">
+    <div class="lab-inner">
+      <p class="lab-tag">Try it</p>
+      <h3 id="lab1h">Follow one card payment</h3>
+      <div class="seg" role="group" aria-label="Choose an era">
+        <button type="button" id="l1-1976" aria-pressed="true">1976</button>
+        <button type="button" id="l1-now" aria-pressed="false">Today</button>
+      </div>
+      <div class="track" id="l1track">
+        <div class="node" data-n="0"><span class="ico">&#9679;</span>You</div>
+        <div class="node" data-n="1"><span class="ico">&#9632;</span>Shop</div>
+        <div class="node" data-n="2"><span class="ico">&#9670;</span>Card network</div>
+        <div class="node" data-n="3"><span class="ico">&#9650;</span>Your bank</div>
+        <i class="packet" id="l1packet"></i>
+      </div>
+      <ol class="steps" id="l1steps"></ol>
+      <div class="lab-row">
+        <button type="button" class="btn" id="l1play">Play the payment</button>
+        <span class="clock" id="l1clock"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 2 -->
+  <section class="scene act" data-shape="browser" data-accent="#6aa6ff" data-label="Act 2 · 1994–2006">
+    <div class="copy">
+      <p class="act-no">Act 2 &middot; 1994&ndash;2006</p>
+      <h2>The web needs a wallet</h2>
+      <p>In August 1994, a site called NetMarket sold a Sting CD over the web, protected by encryption. Many people call it the first secure online purchase.</p>
+      <p>But the web had a trust problem. Would you type your card number into a stranger&rsquo;s website? In 1999, PayPal offered another way. You gave your card to PayPal once. After that, you paid people with an email address.</p>
+      <aside class="idea"><b>The big idea</b>A digital wallet can be a trusted middleman. It keeps your card details, so the people you pay never see them.</aside>
+      <div class="moments" data-act="2"></div>
+    </div>
+  </section>
+
+  <section class="lab" data-shape="browser" data-accent="#6aa6ff" data-label="Act 2 · 1994–2006" aria-labelledby="lab2h">
+    <div class="lab-inner">
+      <p class="lab-tag">Try it</p>
+      <h3 id="lab2h">It&rsquo;s 1999. Pay a stranger for a used guitar.</h3>
+      <p class="lab-sub">Pick a way to pay. See what the seller learns about you.</p>
+      <div class="choices" id="l2choices">
+        <button type="button" data-k="card">Type my card number into their site</button>
+        <button type="button" data-k="check">Mail a paper check</button>
+        <button type="button" data-k="paypal">Pay with PayPal (email only)</button>
+      </div>
+      <div class="reveal" id="l2out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ACT 3 -->
+  <section class="scene act" data-shape="phone" data-accent="#4fd69c" data-label="Act 3 · 2004–2014">
+    <div class="copy">
+      <p class="act-no">Act 3 &middot; 2004&ndash;2014</p>
+      <h2>The phone becomes the wallet</h2>
+      <p>Japan went first. In 2004, NTT Docomo sold &ldquo;wallet phones&rdquo; with a chip that paid at shops and train gates.</p>
+      <p>Kenya took a different road. In 2007, M-Pesa let people send money by text message, on basic phones. Many people had a phone but no bank nearby. The corner shop became the bank branch. This is called <em>leapfrogging</em>: skipping a step that other countries went through.</p>
+      <p>In 2014, Apple Pay brought tap-to-pay to the iPhone. Its trick was a <em>token</em>: a stand-in number, so the shop never sees your real card.</p>
+      <aside class="idea"><b>The big idea</b>Your phone pays with a stand-in number and a one-time code. If a thief copies them, they are useless.</aside>
+      <div class="moments" data-act="3"></div>
+    </div>
+  </section>
+
+  <section class="lab" data-shape="phone" data-accent="#4fd69c" data-label="Act 3 · 2004–2014" aria-labelledby="lab3ah">
+    <div class="lab-inner">
+      <p class="lab-tag">Try it</p>
+      <h3 id="lab3ah">Send money home, the M-Pesa way</h3>
+      <p class="lab-sub">No bank account needed. Just a basic phone and a shop down the road.</p>
+      <div class="mpesa">
+        <ol class="mp-steps" id="l3asteps">
+          <li><button type="button" data-s="0" aria-pressed="true"><b>1 &middot; Cash in</b>You hand cash to a local agent, often a small shop. Your phone balance goes up.</button></li>
+          <li><button type="button" data-s="1" aria-pressed="false"><b>2 &middot; Send</b>You type the amount and your mother&rsquo;s phone number. She gets a text message.</button></li>
+          <li><button type="button" data-s="2" aria-pressed="false"><b>3 &middot; Cash out</b>She walks to an agent in her village and turns the text into cash.</button></li>
+        </ol>
+        <div class="feature-phone" aria-live="polite">
+          <div class="fp-screen" id="l3ascreen"></div>
+          <div class="fp-keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <p class="fine">Example messages. Amounts and names are made up.</p>
+    </div>
+  </section>
+
+  <section class="lab lab-wide" data-shape="phone" data-accent="#4fd69c" data-label="Act 3 · 2004–2014" aria-labelledby="lab3bh">
+    <div class="lab-inner">
+      <p class="lab-tag">X-ray</p>
+      <h3 id="lab3bh">What happens in the second after you tap</h3>
+      <p class="lab-sub">Drag the slider or press Next to slow time down.</p>
+      <div class="xray" id="xray">
+        <div class="lane" data-l="0"><span class="lane-ico" aria-hidden="true">&#9647;</span><b>Your phone</b></div>
+        <div class="lane" data-l="1"><span class="lane-ico" aria-hidden="true">&#9635;</span><b>Shop terminal</b></div>
+        <div class="lane" data-l="2"><span class="lane-ico" aria-hidden="true">&#9670;</span><b>Card network</b></div>
+        <div class="lane" data-l="3"><span class="lane-ico" aria-hidden="true">&#9650;</span><b>Your bank</b></div>
+        <i class="xpacket" id="xpacket"></i>
+      </div>
+      <div class="xdata" id="xdata"></div>
+      <div class="lab-row">
+        <label class="slider"><span class="sr">Step</span><input type="range" id="xslider" min="0" max="5" step="1" value="0"></label>
+        <button type="button" class="btn" id="xnext">Next</button>
+      </div>
+      <p class="xcap" id="xcap" aria-live="polite"></p>
+      <details class="thief">
+        <summary>What if a thief copies the data at the terminal?</summary>
+        <p>They get the token and the one-time code. The code has already been used, so the bank will refuse it next time. The token only works from your phone. Your real card number never reached the shop.</p>
+      </details>
+      <p class="fine">Card numbers and codes shown here are fake.</p>
+    </div>
+  </section>
+
+  <!-- ACT 4 -->
+  <section class="scene act" data-shape="qr" data-accent="#ff7d5c" data-label="Act 4 · 2004–2020">
+    <div class="copy">
+      <p class="act-no">Act 4 &middot; 2004&ndash;2020</p>
+      <h2>Two roads: super apps and public rails</h2>
+      <p>In China, payments moved into apps people already used all day. Alipay began in 2004. WeChat added payments in 2013. A shop needed only a printed QR code. No card terminal.</p>
+      <p>Those were private roads, owned by two companies.</p>
+      <p>India and Brazil built public roads instead. India&rsquo;s UPI (2016) and Brazil&rsquo;s Pix (2020) are shared systems. Any bank and any app can connect. You can pay anyone, whatever app they use.</p>
+      <aside class="idea"><b>The big idea</b>Who owns the road matters. A private road is quick to build, but it keeps you inside. A public road lets many apps compete on top of it.</aside>
+      <div class="moments" data-act="4"></div>
+    </div>
+  </section>
+
+  <section class="lab" data-shape="qr" data-accent="#ff7d5c" data-label="Act 4 · 2004–2020" aria-labelledby="lab4h">
+    <div class="lab-inner">
+      <p class="lab-tag">Try it</p>
+      <h3 id="lab4h">Who owns the road?</h3>
+      <div class="seg" role="group" aria-label="Choose a model">
+        <button type="button" id="l4closed" aria-pressed="true">Private roads</button>
+        <button type="button" id="l4open" aria-pressed="false">Public rail</button>
+      </div>
+      <canvas id="l4canvas" class="netcanvas" role="img" aria-label="Diagram of payments between apps"></canvas>
+      <p class="lab-sub" id="l4cap" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ACT 5 -->
+  <section class="scene act" data-shape="key" data-accent="#f0c85a" data-label="Act 5 · 1982–2025">
+    <div class="copy">
+      <p class="act-no">Act 5 &middot; 1982&ndash;2025</p>
+      <h2>Money without banks</h2>
+      <p>In 1982, David Chaum described digital cash that a bank could check but not trace. In 2008, Satoshi Nakamoto went further: digital cash with no bank at all. The first Bitcoin block was mined in January 2009.</p>
+      <p>A crypto wallet does not hold coins. It holds <em>keys</em>: secret numbers that prove the coins are yours. Lose the keys and the money is gone. Hand them to a company and you must trust that company.</p>
+      <p>That trust failed more than once. Mt. Gox collapsed in 2014. FTX collapsed in 2022. Meanwhile, stablecoins tied to the US dollar grew, and in 2025 the US GENIUS Act set rules for them. Governments tried their own digital cash too. The Bahamas launched the Sand Dollar in 2020.</p>
+      <aside class="idea"><b>The big idea</b>&ldquo;Not your keys, not your coins.&rdquo; If you hold your own keys, no one can freeze your money. No one can rescue it either.</aside>
+      <div class="moments" data-act="5"></div>
+    </div>
+  </section>
+
+  <section class="lab" data-shape="key" data-accent="#f0c85a" data-label="Act 5 · 1982–2025" aria-labelledby="lab5h">
+    <div class="lab-inner">
+      <p class="lab-tag">Try it</p>
+      <h3 id="lab5h">Who holds the keys?</h3>
+      <p class="lab-sub">1. Pick who keeps your money. 2. Pick what goes wrong.</p>
+      <div class="seg seg3" role="group" aria-label="Who keeps your money" id="l5who">
+        <button type="button" data-w="bank" aria-pressed="true">A bank</button>
+        <button type="button" data-w="exchange" aria-pressed="false">A crypto exchange</button>
+        <button type="button" data-w="self" aria-pressed="false">Me (my own keys)</button>
+      </div>
+      <div class="seg seg3" role="group" aria-label="What goes wrong" id="l5what">
+        <button type="button" data-e="fail" aria-pressed="true">The company fails</button>
+        <button type="button" data-e="lose" aria-pressed="false">I lose my phone and passwords</button>
+        <button type="button" data-e="steal" aria-pressed="false">A thief gets my login</button>
+      </div>
+      <div class="reveal" id="l5out" aria-live="polite"></div>
+      <div class="seed" id="l5seed" hidden>
+        <p><b>A recovery phrase looks like this.</b> These 12 words are your money. Write them down. Never type them into a website.</p>
+        <ol id="l5words"></ol>
+        <p class="fine">Example only. These words do not open any real wallet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 6 -->
+  <section class="scene act" data-shape="print" data-accent="#b79cff" data-label="Act 6 · 2024–2030">
+    <div class="copy">
+      <p class="act-no">Act 6 &middot; 2024&ndash;2030</p>
+      <h2>The wallet becomes you</h2>
+      <p>The newest wallets hold more than money. Under eIDAS 2.0 (2024), every EU country must offer a digital identity wallet. Your ID could soon sit next to your cards.</p>
+      <p>And the one who pays may not be a person. In 2025, Visa and Mastercard announced programs that let AI agents pay for you, using tokens and limits you set.</p>
+      <p>So what comes next? People have made bold predictions about wallets for decades. Can you tell which ones came true?</p>
+      <aside class="idea"><b>The big idea</b>A wallet is no longer a thing you carry. It is a set of keys that prove who you are and what you may spend.</aside>
+      <div class="moments" data-act="6"></div>
+    </div>
+  </section>
+
+  <section class="lab lab-wide" data-shape="print" data-accent="#b79cff" data-label="Act 6 · 2024–2030" aria-labelledby="lab6h">
+    <div class="lab-inner">
+      <p class="lab-tag">Your call</p>
+      <h3 id="lab6h">Grade the predictions</h3>
+      <p class="lab-sub">Read each prediction. Guess what happened, then see the answer. <span class="score" id="l6score"></span></p>
+      <div class="fcgrid" id="l6grid"></div>
+      <p class="fine">Predictions are short paraphrases, not exact quotes. Outcomes checked November 2026.</p>
+    </div>
+  </section>
+
+  <!-- FINALE -->
+  <section class="scene finale" data-shape="scatter" data-accent="#efe7da" data-label="2026">
+    <div class="copy">
+      <p class="act-no">2026</p>
+      <h2>What&rsquo;s still in your wallet?</h2>
+      <p>Tap the things you still carry as physical objects.</p>
+      <div class="carry" id="carry"></div>
+      <p class="carry-out" id="carryOut" aria-live="polite"></p>
+      <p class="closing">The wallet did not disappear. It turned into a card, a phone, a code, a key and an identity. The next one may not need you to tap at all.</p>
+    </div>
+  </section>
+
+  <!-- APPENDIX -->
+  <section class="appendix" data-shape="scatter" data-accent="#efe7da" data-label="All moments" aria-labelledby="apph">
+    <div class="lab-inner">
+      <p class="lab-tag">The full record</p>
+      <h3 id="apph">All <span id="appCount"></span> moments, 1976&ndash;2026</h3>
+      <div class="chips" id="appChips"></div>
+      <div class="applist" id="appList"></div>
+      <p class="explore-link"><a href="explore/index.html">See every moment on a 3D spiral &rarr;</a></p>
+      <p class="fine">Each moment links to a source. The explanations on this page simplify how payments work.</p>
+    </div>
+  </section>
+</main>
+
+<div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="popTitle" hidden>
+  <button type="button" class="pop-x" id="popX" aria-label="Close">&times;</button>
+  <p class="pop-meta" id="popMeta"></p>
+  <h4 id="popTitle"></h4>
+  <p id="popText"></p>
+  <p id="popSrc"></p>
 </div>
+
 <script src="data.js"></script>
-<script src="app.js"></script>
+<script src="story.js"></script>
 </body>
 </html>
