@@ -1,5 +1,5 @@
 // The Wallet Family Tree: design-only data.
-// Every fact here is a rewording of data.js or ../../index.html.
+// Every fact here is a rewording of data.js or ../../story/index.html.
 // The tree shape (which branch grows from which) is an editorial reading of those facts.
 window.TREE = (() => {
   // lane = x position of the branch tip at the top of the plate (world units).

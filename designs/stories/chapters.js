@@ -1,5 +1,5 @@
 // Wallet Stories: chapter content.
-// Every fact comes from ../../data.js (records, forecasts) or the story text in ../../index.html.
+// Every fact comes from ../../data.js (records, forecasts) or the story text in ../../story/index.html.
 // Record cards pull their wording straight from data.js through rec().
 // Amounts, names, card numbers and codes shown here are examples and are marked as such.
 window.STORIES = (() => {

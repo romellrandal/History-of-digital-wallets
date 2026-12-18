@@ -1,5 +1,5 @@
 // The Museum of Money: gallery and exhibit text.
-// Every fact here comes from ../../data.js or the story text in ../../index.html.
+// Every fact here comes from ../../data.js or the story text in ../../story/index.html.
 // Records are looked up by title so sources come straight from data.js.
 (function () {
   const MM = (window.MM = window.MM || {});

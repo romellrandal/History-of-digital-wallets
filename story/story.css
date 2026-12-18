@@ -60,6 +60,8 @@ body::before {
   font: 500 12px var(--f-mono);
   letter-spacing: 0.04em;
 }
+.hud-home { color: var(--muted); text-decoration: none; font: 600 13px var(--f-display); white-space: nowrap; }
+.hud-home:hover, .hud-home:focus-visible { color: var(--fg); }
 .hud-brand { color: var(--fg); text-decoration: none; font: 600 13px var(--f-display); letter-spacing: 0; }
 .hud-act { color: var(--accent); white-space: nowrap; transition: color .6s; }
 .hud-bar { flex: 1; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; min-width: 40px; }
