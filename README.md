@@ -1,4 +1,4 @@
-# The Disappearing Wallet
+# Digital Wallets - how we got here
 
 A scroll story about 50 years of digital wallets (1976 to 2026), made for a general audience.
 
